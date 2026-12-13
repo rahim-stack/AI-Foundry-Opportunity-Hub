@@ -1,0 +1,618 @@
+Screens:
+  scrDashboard:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      OnVisible: =ClearCollect(colOpp, AIF_Opportunities); ClearCollect(colBen, AIF_Benefits)
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrDashboard:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrDashboard:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrDashboard:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrDashboard:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard" & " (current page)"
+            - btnNav7_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrDashboard:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrDashboard:
+          Control: Label
+          Properties:
+            Text: ="Governance dashboard"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - btnDashRefresh:
+          Control: Classic/Button
+          Properties:
+            Text: ="Refresh"
+            X: =Parent.Width - 146
+            Y: =If(App.Width < 1000, 112, 104)
+            Width: =120
+            Height: =34
+            OnSelect: |-
+              =Refresh(AIF_Opportunities); Refresh(AIF_Benefits); ClearCollect(colOpp, AIF_Opportunities); ClearCollect(colBen, AIF_Benefits)
+            Size: =11
+            Fill: =RGBA(255, 255, 255, 1)
+            Color: =RGBA(15, 108, 189, 1)
+            HoverFill: =RGBA(235, 243, 252, 1)
+            HoverColor: =RGBA(15, 108, 189, 1)
+            BorderColor: =RGBA(15, 108, 189, 1)
+            BorderThickness: =1
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+      - conBody_scrDashboard:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrDashboard:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, galStuck.Y + galStuck.Height + 32, 634)
+                  LayoutMinHeight: =If(App.Width < 1000, galStuck.Y + galStuck.Height + 32, 634)
+                Children:
+                  - recK0:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblKV0.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 252 / 1366)
+                        Height: =If(App.Width < 1000, lblKN0.Y + lblKN0.Height - lblKV0.Y + 20, 96)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblKV0:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =CountRows(Filter(colOpp, !(Stage in ["Closed", "Live", "Benefits review"])))
+                        X: =If(App.Width < 1000, 16, Parent.Width * 36 / 1366)
+                        Y: =If(App.Width < 1000, 30, 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =50
+                        Size: =24
+                        Color: =RGBA(15, 108, 189, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblKN0:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Open ideas"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 36 / 1366)
+                        Y: =If(App.Width < 1000, lblKV0.Y + If(lblKV0.Visible, lblKV0.Height + 10, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =30
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - recK1:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 288 / 1366)
+                        Y: =If(App.Width < 1000, lblKV1.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 252 / 1366)
+                        Height: =If(App.Width < 1000, lblKN1.Y + lblKN1.Height - lblKV1.Y + 20, 96)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblKV1:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =CountRows(Filter(colOpp, Stage in ["Backlog", "In build", "Business testing"]))
+                        X: =If(App.Width < 1000, 16, Parent.Width * 300 / 1366)
+                        Y: =If(App.Width < 1000, lblKN0.Y + If(lblKN0.Visible, lblKN0.Height + 52, 0), 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =50
+                        Size: =24
+                        Color: =RGBA(15, 108, 189, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblKN1:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="In delivery"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 300 / 1366)
+                        Y: =If(App.Width < 1000, lblKV1.Y + If(lblKV1.Visible, lblKV1.Height + 10, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =30
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - recK2:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 552 / 1366)
+                        Y: =If(App.Width < 1000, lblKV2.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 252 / 1366)
+                        Height: =If(App.Width < 1000, lblKN2.Y + lblKN2.Height - lblKV2.Y + 20, 96)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblKV2:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =CountRows(Filter(colOpp, Stage in ["Live", "Benefits review"]) ) + CountRows(Filter(colOpp, Outcome = "Delivered" && Stage = "Closed"))
+                        X: =If(App.Width < 1000, 16, Parent.Width * 564 / 1366)
+                        Y: =If(App.Width < 1000, lblKN1.Y + If(lblKN1.Visible, lblKN1.Height + 52, 0), 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =50
+                        Size: =24
+                        Color: =RGBA(15, 108, 189, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblKN2:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Delivered"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 564 / 1366)
+                        Y: =If(App.Width < 1000, lblKV2.Y + If(lblKV2.Visible, lblKV2.Height + 10, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =30
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - recK3:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 816 / 1366)
+                        Y: =If(App.Width < 1000, lblKV3.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 252 / 1366)
+                        Height: =If(App.Width < 1000, lblKN3.Y + lblKN3.Height - lblKV3.Y + 20, 96)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblKV3:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =CountRows(Filter(colOpp, DateDiff(StageChanged, Now(), TimeUnit.Days) > varStuckDays && !(Stage in ["Live", "Benefits review", "Closed", "Deferred"])))
+                        X: =If(App.Width < 1000, 16, Parent.Width * 828 / 1366)
+                        Y: =If(App.Width < 1000, lblKN2.Y + If(lblKN2.Visible, lblKN2.Height + 52, 0), 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =50
+                        Size: =24
+                        Color: =RGBA(197, 15, 31, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblKN3:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Stuck"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 828 / 1366)
+                        Y: =If(App.Width < 1000, lblKV3.Y + If(lblKV3.Visible, lblKV3.Height + 10, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =30
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - recK4:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 1080 / 1366)
+                        Y: =If(App.Width < 1000, lblKV4.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 252 / 1366)
+                        Height: =If(App.Width < 1000, lblKN4.Y + lblKN4.Height - lblKV4.Y + 20, 96)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblKV4:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =CountRows(Filter(colOpp, Stage = "Waiting for requester"))
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1092 / 1366)
+                        Y: =If(App.Width < 1000, lblKN3.Y + If(lblKN3.Visible, lblKN3.Height + 52, 0), 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =50
+                        Size: =24
+                        Color: =RGBA(15, 108, 189, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblKN4:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Waiting for requester"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1092 / 1366)
+                        Y: =If(App.Width < 1000, lblKV4.Y + If(lblKV4.Visible, lblKV4.Height + 10, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 230 / 1366)
+                        Height: =30
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - recSum:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblSummary.Y - 10, 110)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 1316 / 1366)
+                        Height: =If(App.Width < 1000, lblSummary.Y + lblSummary.Height - lblSummary.Y + 20, 70)
+                        Fill: =RGBA(235, 243, 252, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                  - lblSummary:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="In one minute: " & CountRows(colOpp) & " opportunities recorded. " & lblKV1.Text & " are in delivery and " & lblKV2.Text & " have been delivered. " & lblKV3.Text & " are stuck. Actual benefit achieved so far is " & Text(Sum(Filter(colBen, BenefitType = "Actual"), HoursPerYear), "#,##0") & " staff hours a year and £" & Text(Sum(Filter(colBen, BenefitType = "Actual"), PoundsPerYear), "#,##0") & " a year, against " & Text(Sum(Filter(colBen, BenefitType = "Estimated"), HoursPerYear), "#,##0") & " hours and £" & Text(Sum(Filter(colBen, BenefitType = "Estimated"), PoundsPerYear), "#,##0") & " estimated at assessment. Estimates and actuals are shown separately and never added together."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 36 / 1366)
+                        Y: =If(App.Width < 1000, lblKN4.Y + If(lblKN4.Visible, lblKN4.Height + 52, 0), 114)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 1294 / 1366)
+                        Height: =62
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        AutoHeight: =App.Width < 1000
+                  - recStageBox:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, htmStages.Y - 10, 190)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 420 / 1366)
+                        Height: =If(App.Width < 1000, htmStages.Y + htmStages.Height - htmStages.Y + 20, 420)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - htmStages:
+                      Control: HtmlViewer
+                      Properties:
+                        HtmlText: |-
+                          ="<div style='font-family:Segoe UI,Arial;font-size:13px;color:#242424'><div style='font-weight:600;margin-bottom:6px'>Opportunities by stage</div>" &
+                          Concat(colStages, With({n: CountRows(Filter(colOpp, Stage = SettingValue))},
+                           "<div style='display:flex;align-items:center;margin:3px 0'><div style='width:150px'>" & SettingValue & "</div><div style='background:#0F6CBD;height:16px;width:" & n * 22 & "px'></div><div style='margin-left:6px;font-weight:600'>" & n & "</div></div>")) & "</div>"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 32 / 1366)
+                        Y: =If(App.Width < 1000, lblSummary.Y + If(lblSummary.Visible, lblSummary.Height + 52, 0), 196)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 404 / 1366)
+                        Height: =410
+                  - recBenBox:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 456 / 1366)
+                        Y: =If(App.Width < 1000, htmBen.Y - 10, 190)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 440 / 1366)
+                        Height: =If(App.Width < 1000, htmBen.Y + htmBen.Height - htmBen.Y + 20, 420)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - htmBen:
+                      Control: HtmlViewer
+                      Properties:
+                        HtmlText: |-
+                          ="<div style='font-family:Segoe UI,Arial;font-size:13px;color:#242424'><div style='font-weight:600;margin-bottom:6px'>Benefits by category (a year)</div><table style='border-collapse:collapse;width:100%'><tr style='background:#F0F0F0'><th style='text-align:left;padding:4px'>Category</th><th style='text-align:right;padding:4px'>Estimated</th><th style='text-align:right;padding:4px'>Actual</th></tr>" &
+                          Concat(colBenefitCats, With({e: Filter(colBen, Category = Value && BenefitType = "Estimated"), a: Filter(colBen, Category = Value && BenefitType = "Actual")},
+                           "<tr><td style='padding:4px;border-top:1px solid #D1D1D1'>" & Value & "</td><td style='text-align:right;padding:4px;border-top:1px solid #D1D1D1'>" &
+                           Switch(Value, "Efficiency", Text(Sum(e, HoursPerYear), "#,##0") & " h", "Financial", "£" & Text(Sum(e, PoundsPerYear), "#,##0"), CountRows(e) & " in words") &
+                           "</td><td style='text-align:right;padding:4px;border-top:1px solid #D1D1D1'>" &
+                           Switch(Value, "Efficiency", Text(Sum(a, HoursPerYear), "#,##0") & " h", "Financial", "£" & Text(Sum(a, PoundsPerYear), "#,##0"), CountRows(a) & " in words") & "</td></tr>")) &
+                          "</table><div style='font-size:11px;color:#616161;margin-top:6px'>Hours convert to about £" & Text(Sum(Filter(colBen, BenefitType = "Actual"), HoursPerYear) * varRate, "#,##0") & " actual at £" & varRate & " an hour (assumption, changeable in Settings).</div></div>"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 464 / 1366)
+                        Y: =If(App.Width < 1000, htmStages.Y + If(htmStages.Visible, htmStages.Height + 52, 0), 196)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 424 / 1366)
+                        Height: =If(App.Width < 1000, 460, 410)
+                  - recAreaBox:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 908 / 1366)
+                        Y: =If(App.Width < 1000, htmArea.Y - 10, 190)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 432 / 1366)
+                        Height: =If(App.Width < 1000, htmArea.Y + htmArea.Height - htmArea.Y + 20, 250)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - htmArea:
+                      Control: HtmlViewer
+                      Properties:
+                        HtmlText: |-
+                          ="<div style='font-family:Segoe UI,Arial;font-size:13px;color:#242424'><div style='font-weight:600;margin-bottom:6px'>By business area</div><table style='border-collapse:collapse;width:100%'><tr style='background:#F0F0F0'><th style='text-align:left;padding:4px'>Area</th><th style='text-align:right;padding:4px'>Ideas</th><th style='text-align:right;padding:4px'>Est. hours</th><th style='text-align:right;padding:4px'>Actual hours</th></tr>" &
+                          Concat(colAreas, "<tr><td style='padding:4px;border-top:1px solid #D1D1D1'>" & Value & "</td><td style='text-align:right;padding:4px;border-top:1px solid #D1D1D1'>" & CountRows(Filter(colOpp, BusinessArea = Value)) &
+                           "</td><td style='text-align:right;padding:4px;border-top:1px solid #D1D1D1'>" & Text(Sum(Filter(colBen, BusinessArea = Value && BenefitType = "Estimated"), HoursPerYear), "#,##0") &
+                           "</td><td style='text-align:right;padding:4px;border-top:1px solid #D1D1D1'>" & Text(Sum(Filter(colBen, BusinessArea = Value && BenefitType = "Actual"), HoursPerYear), "#,##0") & "</td></tr>") & "</table></div>"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 916 / 1366)
+                        Y: =If(App.Width < 1000, htmBen.Y + If(htmBen.Visible, htmBen.Height + 52, 0), 196)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 416 / 1366)
+                        Height: =If(App.Width < 1000, 340, 240)
+                  - recStuckBox:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 908 / 1366)
+                        Y: =If(App.Width < 1000, lblStuckH.Y - 10, 450)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 432 / 1366)
+                        Height: =If(App.Width < 1000, galStuck.Y + galStuck.Height - lblStuckH.Y + 20, 160)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(197, 15, 31, 1)
+                        BorderThickness: =1
+                  - lblStuckH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Stuck or waiting too long"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 920 / 1366)
+                        Y: =If(App.Width < 1000, htmArea.Y + If(htmArea.Visible, htmArea.Height + 52, 0), 454)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 400 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(197, 15, 31, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - galStuck:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =SortByColumns(Filter(colOpp, DateDiff(StageChanged, Now(), TimeUnit.Days) > varStuckDays && !(Stage in ["Live", "Benefits review", "Closed", "Deferred"])), "StageChanged", SortOrder.Ascending)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 920 / 1366)
+                        Y: =If(App.Width < 1000, lblStuckH.Y + If(lblStuckH.Visible, lblStuckH.Height + 2, 0), 478)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 410 / 1366)
+                        Height: =128
+                        TemplateSize: =26
+                        TemplatePadding: =0
+                        AccessibleLabel: ="Stuck opportunities"
+                        TabIndex: =0
+                      Children:
+                        - lblStuckLine:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.OppRef & ": " & ThisItem.Stage & " for " & DateDiff(ThisItem.StageChanged, Now(), TimeUnit.Days) & " days, " & ThisItem.Title
+                              X: =0
+                              Y: =0
+                              Width: =Min(400, Parent.TemplateWidth - 8)
+                              Height: =24
+                              Size: =9
+                              Color: =RGBA(36, 36, 36, 1)

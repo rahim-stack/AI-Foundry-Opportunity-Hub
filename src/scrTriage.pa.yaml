@@ -1,0 +1,929 @@
+Screens:
+  scrTriage:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      OnVisible: =Set(varTriageErr, ""); Reset(ddOutcome)
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrTriage:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrTriage:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrTriage:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrTriage:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage" & " (current page)"
+            - btnNav4_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrTriage:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrTriage:
+          Control: Label
+          Properties:
+            Text: ="Triage and assessment"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrTriage:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrTriage:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, btnDecide.Y + btnDecide.Height + 32, 648)
+                  LayoutMinHeight: =If(App.Width < 1000, btnDecide.Y + btnDecide.Height + 32, 648)
+                Children:
+                  - lblTriIntro:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="New and scoping ideas, oldest first. Personal or financial data and sensitive ideas are flagged in words."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, 14, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 400 / 1366)
+                        Height: =30
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - galTriage:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =SortByColumns(Filter(AIF_Opportunities, Stage = "Submitted" || Stage = "Scoping" || Stage = "Waiting for requester"), "SubmittedOn", SortOrder.Ascending)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblTriIntro.Y + If(lblTriIntro.Visible, lblTriIntro.Height + 2, 0), 34)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 400 / 1366)
+                        Height: =If(App.Width < 1000, 420, 580)
+                        TemplateSize: =If(App.Width < 1000, 116, 96)
+                        TemplatePadding: =4
+                        AccessibleLabel: ="Triage queue"
+                        OnSelect: |-
+                          =Reset(sldSA); Reset(sldBP); Reset(sldCX); Reset(sldRR); Reset(sldSV); Reset(txtHoursAfter); Reset(txtReason); Reset(ddOutcome); Reset(txtDupOf); Set(varTriageErr, "")
+                        TabIndex: =0
+                      Children:
+                        - recTriCard:
+                            Control: Rectangle
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth
+                              Height: =If(App.Width < 1000, 110, 90)
+                              Fill: =If(ThisItem.IsSelected, RGBA(235, 243, 252, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =If(ThisItem.IsSelected, RGBA(15, 108, 189, 1), RGBA(209, 209, 209, 1))
+                              BorderThickness: =1
+                        - lblTriRef:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.OppRef & "  |  " & ThisItem.Stage & "  |  " & "submitted " & DateDiff(ThisItem.SubmittedOn, Now(), TimeUnit.Days) & " days ago"
+                              X: =10
+                              Y: =4
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 20, Min(370, Parent.TemplateWidth - 18))
+                              Height: =If(App.Width < 1000, 36, 22)
+                              Size: =9
+                              Color: =RGBA(97, 97, 97, 1)
+                        - lblTriTitle:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: =ThisItem.Title
+                              X: =10
+                              Y: =If(App.Width < 1000, 40, 24)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 20, Min(370, Parent.TemplateWidth - 18))
+                              Height: =40
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                              FontWeight: =FontWeight.Semibold
+                              AutoHeight: =false
+                        - lblTriFlags:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.BusinessArea & If(ThisItem.PersonalData, "  |  Personal data", "") & If(ThisItem.FinancialData, "  |  Financial data", "") & If(ThisItem.Sensitive, "  |  Sensitive", "") & If(ThisItem.Source = "Hackathon", "  |  Hackathon", "")
+                              X: =10
+                              Y: =If(App.Width < 1000, 84, 64)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 20, Min(370, Parent.TemplateWidth - 18))
+                              Height: =22
+                              Size: =9
+                              Color: =RGBA(197, 15, 31, 1)
+                  - recTriDetail:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 440 / 1366)
+                        Y: =If(App.Width < 1000, lblTD1.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 900 / 1366)
+                        Height: =If(App.Width < 1000, btnDecide.Y + btnDecide.Height - lblTD1.Y + 20, 620)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblTD1:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =galTriage.Selected.OppRef & ": " & galTriage.Selected.Title
+                        X: =If(App.Width < 1000, 16, Parent.Width * 452 / 1366)
+                        Y: =If(App.Width < 1000, galTriage.Y + If(galTriage.Visible, galTriage.Height + 30, 0), 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =30
+                        Size: =12
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - btnStartScoping:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Start scoping"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1150 / 1366)
+                        Y: =If(App.Width < 1000, lblEstHours.Y + If(lblEstHours.Visible, lblEstHours.Height + 10, 0), 10)
+                        Width: =If(App.Width < 1000, Min(180, Parent.Width - 32), Parent.Width * 180 / 1366)
+                        Height: =34
+                        OnSelect: |-
+                          =With({o: galTriage.Selected},
+                           Patch(AIF_Opportunities, LookUp(AIF_Opportunities, ID = o.ID), {Stage: "Scoping", StageChanged: Now()});
+                           Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: o.OppRef, OppRef: o.OppRef, ActionType: "Started scoping", FromStage: o.Stage,
+                            ToStage: "Scoping", Reason: "Digital Project Manager is clarifying the problem with the requester", ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                           Notify(o.OppRef & " moved to Scoping.", NotificationType.Success))
+                        Size: =11
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Color: =RGBA(15, 108, 189, 1)
+                        HoverFill: =RGBA(235, 243, 252, 1)
+                        HoverColor: =RGBA(15, 108, 189, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        Visible: =galTriage.Selected.Stage = "Submitted"
+                  - lblTD2:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Problem: " & galTriage.Selected.Problem
+                        X: =If(App.Width < 1000, 16, Parent.Width * 452 / 1366)
+                        Y: =If(App.Width < 1000, lblTD1.Y + If(lblTD1.Visible, lblTD1.Height + 10, 0), 44)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 236 / 1366)
+                        Height: =150
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        AutoHeight: =App.Width < 1000
+                        VerticalAlign: =VerticalAlign.Top
+                  - lblTD3:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Team: " & galTriage.Selected.BusinessArea & "
+                          Who: " & galTriage.Selected.WhoHasIt & "
+                          How often: " & galTriage.Selected.TimesPerMonth & " a month
+                          People: " & galTriage.Selected.PeopleInvolved & "
+                          Hours each time: " & galTriage.Selected.HoursPerTask & "
+                          Tools now: " & galTriage.Selected.CurrentTools & "
+                          Requester: " & galTriage.Selected.RequesterName & If(IsBlank(galTriage.Selected.RequesterReply), "", "
+                          Requester reply: " & galTriage.Selected.RequesterReply)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 452 / 1366)
+                        Y: =If(App.Width < 1000, lblTD2.Y + If(lblTD2.Visible, lblTD2.Height + 10, 0), 194)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 236 / 1366)
+                        Height: =270
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        AutoHeight: =App.Width < 1000
+                        VerticalAlign: =VerticalAlign.Top
+                  - lblCritHead:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Assess against the five criteria (1 low, 5 high)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, btnStartScoping.Y + If(btnStartScoping.Visible, btnStartScoping.Height + 10, 0), 44)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 630 / 1366)
+                        Height: =24
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblC_SA:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Strategic alignment"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblCritHead.Y + If(lblCritHead.Visible, lblCritHead.Height + 10, 0), 70)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblH_SA:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Fits the Foundry and PID aims"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1010 / 1366)
+                        Y: =If(App.Width < 1000, sldSA.Y + If(sldSA.Visible, sldSA.Height + 10, 0), 70)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 330 / 1366)
+                        Height: =24
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - sldSA:
+                      Control: Classic/Slider
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblC_SA.Y + If(lblC_SA.Visible, lblC_SA.Height + 2, 0), 92)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =36
+                        Min: =1
+                        Max: =5
+                        Default: =3
+                        AccessibleLabel: ="Strategic alignment, score 1 to 5"
+                        ShowValue: =true
+                  - lblV_SA:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =sldSA.Value & " of 5"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1232 / 1366)
+                        Y: =If(App.Width < 1000, lblH_SA.Y + If(lblH_SA.Visible, lblH_SA.Height + 10, 0), 96)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 100 / 1366)
+                        Height: =28
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblC_BP:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Benefit potential"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblV_SA.Y + If(lblV_SA.Visible, lblV_SA.Height + 10, 0), 130)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblH_BP:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Time or money saved, used often"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1010 / 1366)
+                        Y: =If(App.Width < 1000, sldBP.Y + If(sldBP.Visible, sldBP.Height + 10, 0), 130)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 330 / 1366)
+                        Height: =24
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - sldBP:
+                      Control: Classic/Slider
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblC_BP.Y + If(lblC_BP.Visible, lblC_BP.Height + 2, 0), 152)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =36
+                        Min: =1
+                        Max: =5
+                        Default: =3
+                        AccessibleLabel: ="Benefit potential, score 1 to 5"
+                        ShowValue: =true
+                  - lblV_BP:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =sldBP.Value & " of 5"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1232 / 1366)
+                        Y: =If(App.Width < 1000, lblH_BP.Y + If(lblH_BP.Visible, lblH_BP.Height + 10, 0), 156)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 100 / 1366)
+                        Height: =28
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblC_CX:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Complexity"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblV_BP.Y + If(lblV_BP.Visible, lblV_BP.Height + 10, 0), 190)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblH_CX:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Higher means harder, lowers priority"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1010 / 1366)
+                        Y: =If(App.Width < 1000, sldCX.Y + If(sldCX.Visible, sldCX.Height + 10, 0), 190)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 330 / 1366)
+                        Height: =24
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - sldCX:
+                      Control: Classic/Slider
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblC_CX.Y + If(lblC_CX.Visible, lblC_CX.Height + 2, 0), 212)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =36
+                        Min: =1
+                        Max: =5
+                        Default: =3
+                        AccessibleLabel: ="Complexity, score 1 to 5"
+                        ShowValue: =true
+                  - lblV_CX:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =sldCX.Value & " of 5"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1232 / 1366)
+                        Y: =If(App.Width < 1000, lblH_CX.Y + If(lblH_CX.Visible, lblH_CX.Height + 10, 0), 216)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 100 / 1366)
+                        Height: =28
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblC_RR:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Resource requirements"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblV_CX.Y + If(lblV_CX.Visible, lblV_CX.Height + 10, 0), 250)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblH_RR:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Higher means more effort, lowers priority"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1010 / 1366)
+                        Y: =If(App.Width < 1000, sldRR.Y + If(sldRR.Visible, sldRR.Height + 10, 0), 250)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 330 / 1366)
+                        Height: =24
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - sldRR:
+                      Control: Classic/Slider
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblC_RR.Y + If(lblC_RR.Visible, lblC_RR.Height + 2, 0), 272)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =36
+                        Min: =1
+                        Max: =5
+                        Default: =3
+                        AccessibleLabel: ="Resource requirements, score 1 to 5"
+                        ShowValue: =true
+                  - lblV_RR:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =sldRR.Value & " of 5"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1232 / 1366)
+                        Y: =If(App.Width < 1000, lblH_RR.Y + If(lblH_RR.Visible, lblH_RR.Height + 10, 0), 276)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 100 / 1366)
+                        Height: =28
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblC_SV:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Speed to value"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblV_RR.Y + If(lblV_RR.Visible, lblV_RR.Height + 10, 0), 310)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblH_SV:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Higher means results sooner"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1010 / 1366)
+                        Y: =If(App.Width < 1000, sldSV.Y + If(sldSV.Visible, sldSV.Height + 10, 0), 310)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 330 / 1366)
+                        Height: =24
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - sldSV:
+                      Control: Classic/Slider
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblC_SV.Y + If(lblC_SV.Visible, lblC_SV.Height + 2, 0), 332)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =36
+                        Min: =1
+                        Max: =5
+                        Default: =3
+                        AccessibleLabel: ="Speed to value, score 1 to 5"
+                        ShowValue: =true
+                  - lblV_SV:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =sldSV.Value & " of 5"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1232 / 1366)
+                        Y: =If(App.Width < 1000, lblH_SV.Y + If(lblH_SV.Visible, lblH_SV.Height + 10, 0), 336)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 100 / 1366)
+                        Height: =28
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblScoreNum:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =With({c: colCriteria},
+                           Round(Sum(c, Weight * If(Direction = "Lower is better", 6 - Switch(SettingValue, "StrategicAlignment", sldSA.Value, "BenefitPotential", sldBP.Value, "Complexity", sldCX.Value, "ResourceRequirements", sldRR.Value, sldSV.Value),
+                            Switch(SettingValue, "StrategicAlignment", sldSA.Value, "BenefitPotential", sldBP.Value, "Complexity", sldCX.Value, "ResourceRequirements", sldRR.Value, sldSV.Value)) / 5) / (Sum(c, Weight) / 100), 0))
+                        X: =1400
+                        Y: =-136
+                        Width: =10
+                        Height: =10
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        Visible: =false
+                  - lblScore:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Weighted score: " & lblScoreNum.Text & " out of 100  (" & If(Value(lblScoreNum.Text) >= 70, "strong candidate", Value(lblScoreNum.Text) >= 50, "worth considering", "weak candidate") & "). The score guides the decision; a person makes it."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblV_SV.Y + If(lblV_SV.Visible, lblV_SV.Height + 10, 0), 372)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 630 / 1366)
+                        Height: =44
+                        Size: =10
+                        Color: =RGBA(15, 108, 189, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblEstHead:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Estimated time saving: hours each time after the change"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 452 / 1366)
+                        Y: =If(App.Width < 1000, lblTD3.Y + If(lblTD3.Visible, lblTD3.Height + 10, 0), 464)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 236 / 1366)
+                        Height: =40
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtHoursAfter:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 452 / 1366)
+                        Y: =If(App.Width < 1000, lblEstHead.Y + If(lblEstHead.Visible, lblEstHead.Height + 2, 0), 504)
+                        Width: =If(App.Width < 1000, 110, Parent.Width * 110 / 1366)
+                        Height: =34
+                        HintText: ="e.g. 0.1"
+                        AccessibleLabel: ="Hours each time after the change"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblEstHoursNum:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =Round(Max(0, galTriage.Selected.HoursPerTask - Value(txtHoursAfter.Text)) * galTriage.Selected.TimesPerMonth * 12 * galTriage.Selected.PeopleInvolved, 0)
+                        X: =1400
+                        Y: =-136
+                        Width: =10
+                        Height: =10
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        Visible: =false
+                  - lblEstHours:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =If(IsBlank(txtHoursAfter.Text), "Enter the hours after the change to see the estimate.", "= " & Text(Value(lblEstHoursNum.Text), "#,##0") & " hours a year (about £" & Text(Value(lblEstHoursNum.Text) * varRate, "#,##0") & ")")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 452 / 1366)
+                        Y: =If(App.Width < 1000, txtHoursAfter.Y + If(txtHoursAfter.Visible, txtHoursAfter.Height + 10, 0), 540)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 236 / 1366)
+                        Height: =44
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                  - lblCatL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Category"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblScore.Y + If(lblScore.Visible, lblScore.Height + 10, 0), 420)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 150 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - ddCategory:
+                      Control: Classic/DropDown
+                      Properties:
+                        Items: =colCategories
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblCatL.Y + If(lblCatL.Visible, lblCatL.Height + 2, 0), 442)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 200 / 1366)
+                        Height: =34
+                        AccessibleLabel: ="Category"
+                        Default: =galTriage.Selected.Category
+                  - lblOutL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Outcome"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 910 / 1366)
+                        Y: =If(App.Width < 1000, ddCategory.Y + If(ddCategory.Visible, ddCategory.Height + 10, 0), 420)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 150 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - ddOutcome:
+                      Control: Classic/DropDown
+                      Properties:
+                        Items: =colOutcomes
+                        X: =If(App.Width < 1000, 16, Parent.Width * 910 / 1366)
+                        Y: =If(App.Width < 1000, lblOutL.Y + If(lblOutL.Visible, lblOutL.Height + 2, 0), 442)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 210 / 1366)
+                        Height: =34
+                        AccessibleLabel: ="Decision outcome"
+                        Default: =""
+                        AllowEmptySelection: =true
+                  - lblDpiaL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Data protection check"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1130 / 1366)
+                        Y: =If(App.Width < 1000, ddOutcome.Y + If(ddOutcome.Visible, ddOutcome.Height + 10, 0), 420)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 200 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - ddDPIA:
+                      Control: Classic/DropDown
+                      Properties:
+                        Items: =["Not needed", "Required", "Complete"]
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1130 / 1366)
+                        Y: =If(App.Width < 1000, lblDpiaL.Y + If(lblDpiaL.Visible, lblDpiaL.Height + 2, 0), 442)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 200 / 1366)
+                        Height: =34
+                        AccessibleLabel: ="Data protection check status"
+                        Default: =galTriage.Selected.DPIAStatus
+                  - txtReason:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, ddDPIA.Y + If(ddDPIA.Visible, ddDPIA.Height + 10, 0), 482)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 420 / 1366)
+                        Height: =62
+                        HintText: ="Reason (shared with the requester). For more information, type the question to ask."
+                        AccessibleLabel: ="Reason for the decision"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                        Mode: =TextMode.MultiLine
+                  - txtDupOf:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1130 / 1366)
+                        Y: =If(App.Width < 1000, txtReason.Y + If(txtReason.Visible, txtReason.Height + 10, 0), 482)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 200 / 1366)
+                        Height: =34
+                        HintText: ="Original ref, e.g. AIF-0002"
+                        AccessibleLabel: ="Reference of the original idea if this is a duplicate"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                        Visible: =ddOutcome.Selected.Value = "Duplicate"
+                  - lblTriErr:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =varTriageErr
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, txtDupOf.Y + If(txtDupOf.Visible, txtDupOf.Height + 10, 0), 546)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 430 / 1366)
+                        Height: =40
+                        Size: =9
+                        Color: =RGBA(197, 15, 31, 1)
+                        FontWeight: =FontWeight.Semibold
+                        Visible: =!IsBlank(varTriageErr)
+                  - btnDecide:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Record decision"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1130 / 1366)
+                        Y: =If(App.Width < 1000, lblTriErr.Y + If(lblTriErr.Visible, lblTriErr.Height + 10, 0), 564)
+                        Width: =If(App.Width < 1000, Min(200, Parent.Width - 32), Parent.Width * 200 / 1366)
+                        Height: =44
+                        OnSelect: |-
+                          =If(IsBlank(galTriage.Selected.OppRef), Notify("Select an opportunity first.", NotificationType.Warning),
+                           IsBlank(ddOutcome.Selected.Value) || Len(Trim(txtReason.Text)) < 10,
+                            Set(varTriageErr, "Choose an outcome and give a reason of at least 10 characters. The reason is shared with the requester."),
+                           ddOutcome.Selected.Value = "Duplicate" && IsBlank(txtDupOf.Text), Set(varTriageErr, "Enter the reference of the original idea, for example AIF-0002."),
+                           Set(varTriageErr, "");
+                           With({o: galTriage.Selected, out: ddOutcome.Selected.Value, sc: Value(lblScoreNum.Text)},
+                            With({newStage: Switch(out, "Take forward", "Backlog", "Need more information", "Waiting for requester", "Defer", "Deferred", "Closed"),
+                                  newOutcome: Switch(out, "Take forward", "Taken forward", "Defer", "Deferred", "Decline", "Declined", "Redirect", "Redirected", out)},
+                             Patch(AIF_Assessments, Defaults(AIF_Assessments), {Title: o.OppRef, OppRef: o.OppRef, StrategicAlignment: sldSA.Value, BenefitPotential: sldBP.Value,
+                              Complexity: sldCX.Value, ResourceRequirements: sldRR.Value, SpeedToValue: sldSV.Value, WeightedScore: sc, Notes: txtReason.Text,
+                              AssessedBy: varUserName, AssessedOn: Now()});
+                             Patch(AIF_Opportunities, LookUp(AIF_Opportunities, ID = o.ID), {Stage: newStage, Outcome: newOutcome, DecisionReason: txtReason.Text,
+                              Category: ddCategory.Selected.Value, WeightedScore: sc, StageChanged: Now(), DuplicateOf: txtDupOf.Text, DPIAStatus: ddDPIA.Selected.Value,
+                              InfoRequest: If(out = "Need more information", txtReason.Text, o.InfoRequest)});
+                             Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: o.OppRef, OppRef: o.OppRef, ActionType: "Decision: " & newOutcome, FromStage: o.Stage,
+                              ToStage: newStage, Reason: txtReason.Text, ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                             Patch(AIF_Notifications, Defaults(AIF_Notifications), {Title: o.OppRef & ": decision on your idea", OppRef: o.OppRef, ToName: o.RequesterName,
+                              ToEmail: o.RequesterEmail, SentAt: Now(), Channel: "Email (Power Automate)",
+                              Message: "Decision on " & o.OppRef & ": " & newOutcome & ". Reason: " & txtReason.Text & If(out = "Need more information", " Please answer in My requests under the same reference.", "")});
+                             If(out = "Take forward" && Value(lblEstHoursNum.Text) > 0,
+                              Patch(AIF_Benefits, Defaults(AIF_Benefits), {Title: o.OppRef, OppRef: o.OppRef, Category: "Efficiency", BenefitType: "Estimated", BusinessArea: o.BusinessArea,
+                               HoursBefore: o.HoursPerTask, HoursAfter: Value(txtHoursAfter.Text), TimesPerMonth: o.TimesPerMonth, People: o.PeopleInvolved,
+                               HoursPerYear: Value(lblEstHoursNum.Text), PoundsPerYear: 0, Description: "Staff time saved per year (estimate at assessment)",
+                               Baseline: "(" & o.HoursPerTask & " - " & txtHoursAfter.Text & ") hours x " & o.TimesPerMonth & " times a month x 12 months x " & o.PeopleInvolved & " people",
+                               RecordedBy: varUserName, RecordedOn: Now()}));
+                             Notify(o.OppRef & ": decision recorded and the requester has been told.", NotificationType.Success);
+                             Reset(txtReason); Reset(ddOutcome); Reset(txtDupOf); Reset(txtHoursAfter); Reset(galTriage))))
+                        Size: =11
+                        Fill: =RGBA(15, 108, 189, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(17, 94, 163, 1)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4

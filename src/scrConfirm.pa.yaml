@@ -1,0 +1,403 @@
+Screens:
+  scrConfirm:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrConfirm:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrConfirm:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrConfirm:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrConfirm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrConfirm:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrConfirm:
+          Control: Label
+          Properties:
+            Text: ="Idea received"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrConfirm:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrConfirm:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, btnConfAnother.Y + btnConfAnother.Height + 32, 418)
+                  LayoutMinHeight: =If(App.Width < 1000, btnConfAnother.Y + btnConfAnother.Height + 32, 418)
+                Children:
+                  - recConf:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblConfIcon.Y - 10, 14)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 900 / 1366)
+                        Height: =If(App.Width < 1000, btnConfAnother.Y + btnConfAnother.Height - lblConfIcon.Y + 20, 380)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblConfIcon:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Received"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 48 / 1366)
+                        Y: =If(App.Width < 1000, 30, 34)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =30
+                        Size: =12
+                        Color: =RGBA(16, 124, 16, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblConfRef:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Your reference is " & varNewRef
+                        X: =If(App.Width < 1000, 16, Parent.Width * 48 / 1366)
+                        Y: =If(App.Width < 1000, lblConfIcon.Y + If(lblConfIcon.Visible, lblConfIcon.Height + 10, 0), 68)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 860 / 1366)
+                        Height: =44
+                        Size: =20
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblConfTitle:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Idea: " & varLastTitle
+                        X: =If(App.Width < 1000, 16, Parent.Width * 48 / 1366)
+                        Y: =If(App.Width < 1000, lblConfRef.Y + If(lblConfRef.Visible, lblConfRef.Height + 10, 0), 116)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 860 / 1366)
+                        Height: =30
+                        Size: =11
+                        Color: =RGBA(97, 97, 97, 1)
+                  - lblConfNext:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="What happens next"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 48 / 1366)
+                        Y: =If(App.Width < 1000, lblConfTitle.Y + If(lblConfTitle.Visible, lblConfTitle.Height + 10, 0), 156)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 860 / 1366)
+                        Height: =30
+                        Size: =13
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblConfSteps:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="1. We have sent you a message to confirm we received it.
+                          2. The Digital Project Manager will review it and may ask you a question. If so, you will see it in My requests and can answer under the same reference.
+                          3. You will get a message with the decision and the reason.
+                          4. You can check where your idea is at any time in My requests."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 48 / 1366)
+                        Y: =If(App.Width < 1000, lblConfNext.Y + If(lblConfNext.Visible, lblConfNext.Height + 10, 0), 188)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 860 / 1366)
+                        Height: =130
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        AutoHeight: =App.Width < 1000
+                  - btnConfMy:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Go to My requests"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 48 / 1366)
+                        Y: =If(App.Width < 1000, lblConfSteps.Y + If(lblConfSteps.Visible, lblConfSteps.Height + 2, 0), 326)
+                        Width: =If(App.Width < 1000, Min(240, Parent.Width - 32), Parent.Width * 240 / 1366)
+                        Height: =44
+                        OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                        Size: =11
+                        Fill: =RGBA(15, 108, 189, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(17, 94, 163, 1)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                  - btnConfAnother:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Submit another idea"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 304 / 1366)
+                        Y: =If(App.Width < 1000, btnConfMy.Y + If(btnConfMy.Visible, btnConfMy.Height + 10, 0), 326)
+                        Width: =If(App.Width < 1000, Min(240, Parent.Width - 32), Parent.Width * 240 / 1366)
+                        Height: =44
+                        OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                        Size: =11
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Color: =RGBA(15, 108, 189, 1)
+                        HoverFill: =RGBA(235, 243, 252, 1)
+                        HoverColor: =RGBA(15, 108, 189, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4

@@ -1,0 +1,478 @@
+Screens:
+  scrHackathon:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      OnVisible: |-
+        =Set(varHackErr, ""); If(CountRows(colHack) = 0, ClearCollect(colHack, ForAll(Sequence(5), {Row: Value, IdeaTitle: "", IdeaProblem: ""})))
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrHackathon:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrHackathon:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrHackathon:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrHackathon:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon" & " (current page)"
+            - btnNav8_scrHackathon:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrHackathon:
+          Control: Label
+          Properties:
+            Text: ="Hackathon ideas"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrHackathon:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrHackathon:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, btnHackSave.Y + btnHackSave.Height + 32, 582)
+                  LayoutMinHeight: =If(App.Width < 1000, btnHackSave.Y + btnHackSave.Height + 32, 582)
+                Children:
+                  - lblHackIntro:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Record several ideas from a hackathon at once. Each one gets its own reference and joins the same triage queue as any other idea."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, 14, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 1000 / 1366)
+                        Height: =26
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - lblHNameL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Hackathon name *"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblHackIntro.Y + If(lblHackIntro.Visible, lblHackIntro.Height + 14, 0), 36)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =22
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtHackName:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblHNameL.Y + If(lblHNameL.Visible, lblHNameL.Height + 2, 0), 58)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 400 / 1366)
+                        Height: =36
+                        HintText: |-
+                          ="For example: Student Services hackathon, Dec 2026"
+                        AccessibleLabel: ="Hackathon name"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblHAreaL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Business area *"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 440 / 1366)
+                        Y: =If(App.Width < 1000, txtHackName.Y + If(txtHackName.Visible, txtHackName.Height + 14, 0), 36)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =22
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - ddHackArea:
+                      Control: Classic/DropDown
+                      Properties:
+                        Items: =colAreas
+                        X: =If(App.Width < 1000, 16, Parent.Width * 440 / 1366)
+                        Y: =If(App.Width < 1000, lblHAreaL.Y + If(lblHAreaL.Visible, lblHAreaL.Height + 2, 0), 58)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =36
+                        AccessibleLabel: ="Business area, required"
+                        Default: =""
+                        AllowEmptySelection: =true
+                  - galHack:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =colHack
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, ddHackArea.Y + If(ddHackArea.Visible, ddHackArea.Height + 14, 0), 106)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 1316 / 1366)
+                        Height: =400
+                        TemplateSize: =If(App.Width < 1000, 150, 76)
+                        TemplatePadding: =2
+                        AccessibleLabel: ="Hackathon ideas"
+                        TabIndex: =0
+                      Children:
+                        - lblHRow:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: ="Idea " & ThisItem.Row
+                              X: =0
+                              Y: =If(App.Width < 1000, 0, 20)
+                              Width: =70
+                              Height: =30
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                              FontWeight: =FontWeight.Semibold
+                        - txtHTitle:
+                            Control: Classic/TextInput
+                            Properties:
+                              X: =If(App.Width < 1000, 0, 76)
+                              Y: =If(App.Width < 1000, 28, 4)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 8, 420)
+                              Height: =34
+                              HintText: ="Short name"
+                              AccessibleLabel: ="Idea " & ThisItem.Row & " name"
+                              Default: =ThisItem.IdeaTitle
+                              Size: =11
+                              BorderColor: =RGBA(117, 117, 117, 1)
+                              Color: =RGBA(36, 36, 36, 1)
+                              OnChange: |-
+                                =Patch(colHack, ThisItem, {IdeaTitle: Self.Text})
+                        - txtHProb:
+                            Control: Classic/TextInput
+                            Properties:
+                              X: =If(App.Width < 1000, 0, 508)
+                              Y: =If(App.Width < 1000, 68, 4)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 8, Parent.TemplateWidth - 516)
+                              Height: =66
+                              HintText: ="What is the problem? (plain words)"
+                              AccessibleLabel: ="Idea " & ThisItem.Row & " problem"
+                              Default: =ThisItem.IdeaProblem
+                              Size: =11
+                              BorderColor: =RGBA(117, 117, 117, 1)
+                              Color: =RGBA(36, 36, 36, 1)
+                              Mode: =TextMode.MultiLine
+                              OnChange: |-
+                                =Patch(colHack, ThisItem, {IdeaProblem: Self.Text})
+                  - btnHackAdd:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Add another row"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, galHack.Y + If(galHack.Visible, galHack.Height + 14, 0), 514)
+                        Width: =If(App.Width < 1000, Min(200, Parent.Width - 32), Parent.Width * 200 / 1366)
+                        Height: =40
+                        OnSelect: |-
+                          =Collect(colHack, {Row: CountRows(colHack) + 1, IdeaTitle: "", IdeaProblem: ""})
+                        Size: =11
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Color: =RGBA(15, 108, 189, 1)
+                        HoverFill: =RGBA(235, 243, 252, 1)
+                        HoverColor: =RGBA(15, 108, 189, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                  - lblHackErr:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =varHackErr
+                        X: =If(App.Width < 1000, 16, Parent.Width * 240 / 1366)
+                        Y: =If(App.Width < 1000, btnHackAdd.Y + If(btnHackAdd.Visible, btnHackAdd.Height + 14, 0), 514)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 700 / 1366)
+                        Height: =40
+                        Size: =10
+                        Color: =RGBA(197, 15, 31, 1)
+                        FontWeight: =FontWeight.Semibold
+                        Visible: =!IsBlank(varHackErr)
+                  - btnHackSave:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Add all ideas to the queue"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1060 / 1366)
+                        Y: =If(App.Width < 1000, lblHackErr.Y + If(lblHackErr.Visible, lblHackErr.Height + 14, 0), 514)
+                        Width: =If(App.Width < 1000, Min(280, Parent.Width - 32), Parent.Width * 280 / 1366)
+                        Height: =44
+                        OnSelect: |-
+                          =If(IsBlank(txtHackName.Text) || IsBlank(ddHackArea.Selected.Value), Set(varHackErr, "Enter the hackathon name and the business area first."),
+                           CountRows(Filter(colHack, Len(Trim(IdeaTitle)) >= 5)) = 0, Set(varHackErr, "Add at least one idea with a name of 5 characters or more."),
+                           Set(varHackErr, "");
+                           Set(varBase, Max(AIF_Opportunities, Value(Right(OppRef, 4))));
+                           ClearCollect(colHackValid, Filter(colHack, Len(Trim(IdeaTitle)) >= 5));
+                           ForAll(Sequence(CountRows(colHackValid)), With({r: Index(colHackValid, Value), ref: "AIF-" & Text(varBase + Value, "0000")},
+                            Patch(AIF_Opportunities, Defaults(AIF_Opportunities), {Title: Trim(r.IdeaTitle), OppRef: ref, Problem: r.IdeaProblem, WhoHasIt: ddHackArea.Selected.Value & " staff",
+                             BusinessArea: ddHackArea.Selected.Value, Source: "Hackathon", HackathonName: txtHackName.Text, Category: "Not yet assigned", Stage: "Submitted", Outcome: "Open",
+                             RequesterName: varUserName, RequesterEmail: varUserEmail, StageChanged: Now(), SubmittedOn: Now(), DPIAStatus: "Not needed", OwnerTested: false,
+                             PersonalData: false, FinancialData: false, Sensitive: false});
+                            Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: ref, OppRef: ref, ActionType: "Submitted", FromStage: "", ToStage: "Submitted",
+                             Reason: "Recorded during " & txtHackName.Text, ByName: varUserName, ByRole: varRole, ActionAt: Now()})));
+                           Notify(CountRows(colHackValid) & " hackathon ideas added to the triage queue.", NotificationType.Success);
+                           ClearCollect(colHack, ForAll(Sequence(5), {Row: Value, IdeaTitle: "", IdeaProblem: ""})); Reset(txtHackName); Reset(ddHackArea))
+                        Size: =11
+                        Fill: =RGBA(15, 108, 189, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(17, 94, 163, 1)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4

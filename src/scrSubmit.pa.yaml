@@ -1,0 +1,711 @@
+Screens:
+  scrSubmit:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      OnVisible: =Set(varSubmitErr, ""); Reset(ddArea)
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrSubmit:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrSubmit:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrSubmit:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrSubmit:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea" & " (current page)"
+            - btnNav2_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrSubmit:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrSubmit:
+          Control: Label
+          Properties:
+            Text: ="Submit an idea"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrSubmit:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrSubmit:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, btnSubmitCancel.Y + btnSubmitCancel.Height + 32, 578)
+                  LayoutMinHeight: =If(App.Width < 1000, btnSubmitCancel.Y + btnSubmitCancel.Height + 32, 578)
+                Children:
+                  - lblSubmitIntro:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Tell us about a task that takes too long, a spreadsheet that causes problems or a form that could be easier. Describe the problem, not the solution. Fields marked * are required. This takes about 3 minutes."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, 14, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 820 / 1366)
+                        Height: =50
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - lblQ1:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Give your idea a short name *"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblSubmitIntro.Y + If(lblSubmitIntro.Visible, lblSubmitIntro.Height + 14, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtIdeaTitle:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblQ1.Y + If(lblQ1.Visible, lblQ1.Height + 2, 0), 86)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =36
+                        HintText: |-
+                          ="For example: Leaver forms typed in four times"
+                        AccessibleLabel: ="Give your idea a short name, required"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblQ2:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="What is the problem, and who has it? *"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, txtIdeaTitle.Y + If(txtIdeaTitle.Visible, txtIdeaTitle.Height + 14, 0), 130)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtProblem:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblQ2.Y + If(lblQ2.Visible, lblQ2.Height + 2, 0), 156)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =80
+                        HintText: ="Describe what happens today and what goes wrong, in your own words"
+                        AccessibleLabel: ="What is the problem, required"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                        Mode: =TextMode.MultiLine
+                  - lblQ3:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Which team or department does it affect? *"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, txtProblem.Y + If(txtProblem.Visible, txtProblem.Height + 14, 0), 244)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - ddArea:
+                      Control: Classic/DropDown
+                      Properties:
+                        Items: =colAreas
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblQ3.Y + If(lblQ3.Visible, lblQ3.Height + 2, 0), 270)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 320 / 1366)
+                        Height: =36
+                        AccessibleLabel: ="Team or department affected, required"
+                        Default: =""
+                        AllowEmptySelection: =true
+                  - lblQ3b:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Who does the task? (optional)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 360 / 1366)
+                        Y: =If(App.Width < 1000, ddArea.Y + If(ddArea.Visible, ddArea.Height + 14, 0), 244)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtWho:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 360 / 1366)
+                        Y: =If(App.Width < 1000, lblQ3b.Y + If(lblQ3b.Visible, lblQ3b.Height + 2, 0), 270)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 304 / 1366)
+                        Height: =36
+                        HintText: |-
+                          ="For example: line managers"
+                        AccessibleLabel: ="Who does the task"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblQ4:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Times a month"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, txtWho.Y + If(txtWho.Visible, txtWho.Height + 14, 0), 314)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 220 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtFreq:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblQ4.Y + If(lblQ4.Visible, lblQ4.Height + 2, 0), 340)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 200 / 1366)
+                        Height: =36
+                        HintText: ="e.g. 12"
+                        AccessibleLabel: ="How many times a month the task happens"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblQ5:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="People who do it"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 260 / 1366)
+                        Y: =If(App.Width < 1000, txtFreq.Y + If(txtFreq.Visible, txtFreq.Height + 14, 0), 314)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 180 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtPeople:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 260 / 1366)
+                        Y: =If(App.Width < 1000, lblQ5.Y + If(lblQ5.Visible, lblQ5.Height + 2, 0), 340)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 160 / 1366)
+                        Height: =36
+                        HintText: ="e.g. 3"
+                        AccessibleLabel: ="How many people do the task"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblQ6:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Hours each time"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 450 / 1366)
+                        Y: =If(App.Width < 1000, txtPeople.Y + If(txtPeople.Visible, txtPeople.Height + 14, 0), 314)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 200 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtHours:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 450 / 1366)
+                        Y: =If(App.Width < 1000, lblQ6.Y + If(lblQ6.Visible, lblQ6.Height + 2, 0), 340)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 160 / 1366)
+                        Height: =36
+                        HintText: ="e.g. 0.5"
+                        AccessibleLabel: ="Roughly how many hours it takes each time"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblQ7:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Which tools, spreadsheets or systems do you use now? (optional)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, txtHours.Y + If(txtHours.Visible, txtHours.Height + 14, 0), 384)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtTools:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblQ7.Y + If(lblQ7.Visible, lblQ7.Height + 2, 0), 410)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =36
+                        HintText: |-
+                          ="For example: Excel, email, a Word form"
+                        AccessibleLabel: ="Tools used now"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblQ8:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Does it involve any of these?"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, txtTools.Y + If(txtTools.Visible, txtTools.Height + 14, 0), 60)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - chkPersonal:
+                      Control: Classic/CheckBox
+                      Properties:
+                        Text: ="Personal information about staff or students"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblQ8.Y + If(lblQ8.Visible, lblQ8.Height + 2, 0), 88)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =36
+                        Size: =11
+                  - chkFinancial:
+                      Control: Classic/CheckBox
+                      Properties:
+                        Text: ="Financial information"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, chkPersonal.Y + If(chkPersonal.Visible, chkPersonal.Height + 14, 0), 126)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =36
+                        Size: =11
+                  - chkSensitive:
+                      Control: Classic/CheckBox
+                      Properties:
+                        Text: ="Confidential or sensitive details (only the Foundry team will see it)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, chkFinancial.Y + If(chkFinancial.Visible, chkFinancial.Height + 14, 0), 164)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =36
+                        Size: =11
+                  - lblDataNote:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =If(chkPersonal.Value || chkFinancial.Value, "Thank you. Because this involves personal or financial information, the Foundry will complete a data protection check before anything is built.", "")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, chkSensitive.Y + If(chkSensitive.Visible, chkSensitive.Height + 14, 0), 202)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =44
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - lblQ9:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Who in your team could own and test a solution? (optional)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblDataNote.Y + If(lblDataNote.Visible, lblDataNote.Height + 14, 0), 244)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtOwner:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblQ9.Y + If(lblQ9.Visible, lblQ9.Height + 2, 0), 270)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =36
+                        HintText: ="Name or role"
+                        AccessibleLabel: ="Who could own and test a solution"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - recDup:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 700 / 1366)
+                        Y: =If(App.Width < 1000, lblDupHead.Y - 10, 316)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 620 / 1366)
+                        Height: =If(App.Width < 1000, galDup.Y + galDup.Height - lblDupHead.Y + 20, 132)
+                        Fill: =If(CountRows(galDup.AllItems) > 0, RGBA(255, 244, 206, 1), RGBA(245, 245, 245, 1))
+                  - lblDupHead:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =If(CountRows(galDup.AllItems) > 0, "Similar ideas already recorded. Is yours one of these?", "We check for similar ideas as you type.")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 712 / 1366)
+                        Y: =If(App.Width < 1000, txtOwner.Y + If(txtOwner.Visible, txtOwner.Height + 30, 0), 320)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =26
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - galDup:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =With({w: Filter(Split(Lower(txtIdeaTitle.Text & " " & txtProblem.Text), " "), Len(Value) >= 6)},
+                           If(CountRows(w) = 0, Blank(),
+                            FirstN(Filter(AIF_Opportunities, CountRows(Filter(w, Value in Lower(Title & " " & Problem))) >= 2), 3)))
+                        X: =If(App.Width < 1000, 16, Parent.Width * 712 / 1366)
+                        Y: =If(App.Width < 1000, lblDupHead.Y + If(lblDupHead.Visible, lblDupHead.Height + 2, 0), 346)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =100
+                        TemplateSize: =30
+                        TemplatePadding: =0
+                        AccessibleLabel: ="Similar ideas already recorded"
+                        TabIndex: =0
+                      Children:
+                        - lblDupItem:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.OppRef & ": " & ThisItem.Title & " (" & ThisItem.Stage & ")"
+                              X: =0
+                              Y: =0
+                              Width: =Min(590, Parent.TemplateWidth - 8)
+                              Height: =28
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                  - lblSubmitErr:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =varSubmitErr
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, galDup.Y + If(galDup.Visible, galDup.Height + 36, 0), 458)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =44
+                        Size: =11
+                        Color: =RGBA(197, 15, 31, 1)
+                        FontWeight: =FontWeight.Semibold
+                        Visible: =!IsBlank(varSubmitErr)
+                  - btnSubmitIdea:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Submit my idea"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblSubmitErr.Y + If(lblSubmitErr.Visible, lblSubmitErr.Height + 2, 0), 510)
+                        Width: =If(App.Width < 1000, Min(220, Parent.Width - 32), Parent.Width * 220 / 1366)
+                        Height: =44
+                        OnSelect: |-
+                          =If(
+                           Len(Trim(txtIdeaTitle.Text)) < 5 || Len(Trim(txtProblem.Text)) < 20 || IsBlank(ddArea.Selected.Value),
+                            Set(varSubmitErr, "Please give your idea a short name, describe the problem in at least one sentence, and choose the team it affects."),
+                           !IsBlank(txtFreq.Text) && !IsNumeric(txtFreq.Text) || !IsBlank(txtPeople.Text) && !IsNumeric(txtPeople.Text) || !IsBlank(txtHours.Text) && !IsNumeric(txtHours.Text),
+                            Set(varSubmitErr, "How often, how many people and how long must be numbers, for example 4 or 0.5. You can leave them blank if you are not sure."),
+                           Set(varSubmitErr, "");
+                           Set(varNewRef, "AIF-" & Text(Max(AIF_Opportunities, Value(Right(OppRef, 4))) + 1, "0000"));
+                           Patch(AIF_Opportunities, Defaults(AIF_Opportunities), {
+                            Title: Trim(txtIdeaTitle.Text), OppRef: varNewRef, Problem: txtProblem.Text, WhoHasIt: txtWho.Text,
+                            BusinessArea: ddArea.Selected.Value, TimesPerMonth: Value(txtFreq.Text), PeopleInvolved: Value(txtPeople.Text),
+                            HoursPerTask: Value(txtHours.Text), CurrentTools: txtTools.Text, PersonalData: chkPersonal.Value,
+                            FinancialData: chkFinancial.Value, Sensitive: chkSensitive.Value, BusinessOwner: txtOwner.Text, OwnerTested: false,
+                            Source: "Request", Category: "Not yet assigned", Stage: "Submitted", Outcome: "Open",
+                            RequesterName: varUserName, RequesterEmail: varUserEmail, StageChanged: Now(), SubmittedOn: Now(),
+                            DPIAStatus: If(chkPersonal.Value, "Required", "Not needed")});
+                           Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: varNewRef, OppRef: varNewRef, ActionType: "Submitted", FromStage: "",
+                            ToStage: "Submitted", Reason: "Opportunity submitted through the Digital Front Door", ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                           Patch(AIF_Notifications, Defaults(AIF_Notifications), {Title: varNewRef & ": we have received your idea", OppRef: varNewRef,
+                            ToName: varUserName, ToEmail: varUserEmail, SentAt: Now(), Channel: "Email (Power Automate)",
+                            Message: "Thank you. Your idea """ & Trim(txtIdeaTitle.Text) & """ has been received with reference " & varNewRef & ". The AI Foundry will review it and tell you the decision and the reason. You can follow it in My requests."});
+                           Set(varLastTitle, Trim(txtIdeaTitle.Text));
+                           Reset(txtIdeaTitle); Reset(txtProblem); Reset(txtWho); Reset(ddArea); Reset(txtFreq); Reset(txtPeople); Reset(txtHours);
+                           Reset(txtTools); Reset(chkPersonal); Reset(chkFinancial); Reset(chkSensitive); Reset(txtOwner);
+                           Navigate(scrConfirm, ScreenTransition.None)
+                          )
+                        Size: =11
+                        Fill: =RGBA(15, 108, 189, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(17, 94, 163, 1)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        Tooltip: ="Submit my idea"
+                  - btnSubmitCancel:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Cancel"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 260 / 1366)
+                        Y: =If(App.Width < 1000, btnSubmitIdea.Y + If(btnSubmitIdea.Visible, btnSubmitIdea.Height + 14, 0), 510)
+                        Width: =If(App.Width < 1000, Min(140, Parent.Width - 32), Parent.Width * 140 / 1366)
+                        Height: =44
+                        OnSelect: |-
+                          =Set(varSubmitErr, ""); Reset(txtIdeaTitle); Reset(txtProblem); Reset(txtWho); Reset(ddArea); Reset(txtFreq); Reset(txtPeople); Reset(txtHours); Reset(txtTools); Reset(chkPersonal); Reset(chkFinancial); Reset(chkSensitive); Reset(txtOwner); Navigate(scrHome, ScreenTransition.None)
+                        Size: =11
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Color: =RGBA(15, 108, 189, 1)
+                        HoverFill: =RGBA(235, 243, 252, 1)
+                        HoverColor: =RGBA(15, 108, 189, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4

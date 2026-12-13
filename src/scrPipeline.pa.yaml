@@ -1,0 +1,718 @@
+Screens:
+  scrPipeline:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      OnVisible: =Set(varPipeErr, "")
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrPipeline:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrPipeline:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrPipeline:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrPipeline:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline" & " (current page)"
+            - btnNav5_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrPipeline:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrPipeline:
+          Control: Label
+          Properties:
+            Text: ="Pipeline"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrPipeline:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrPipeline:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, galPipeHist.Y + galPipeHist.Height + 32, 648)
+                  LayoutMinHeight: =If(App.Width < 1000, galPipeHist.Y + galPipeHist.Height + 32, 648)
+                Children:
+                  - lblPipeIntro:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Choose a stage to see what is in it. Items waiting longer than " & varStuckDays & " days are marked Stuck."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, 14, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 480 / 1366)
+                        Height: =26
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - chkMine:
+                      Control: Classic/CheckBox
+                      Properties:
+                        Text: ="Only work allocated to me"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 520 / 1366)
+                        Y: =If(App.Width < 1000, galStages.Y + If(galStages.Visible, galStages.Height + 14, 0), 0)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 260 / 1366)
+                        Height: =32
+                        Size: =10
+                        Default: =varRole = "AI Foundry Engineer"
+                        OnCheck: =Set(varPipeErr, ""); Reset(galPipe)
+                        OnUncheck: =Set(varPipeErr, ""); Reset(galPipe)
+                  - galStages:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =["Backlog", "In build", "Business testing", "Live", "Benefits review", "Deferred", "Waiting for requester"]
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblPipeIntro.Y + If(lblPipeIntro.Visible, lblPipeIntro.Height + 2, 0), 36)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 220 / 1366)
+                        Height: =420
+                        TemplateSize: =56
+                        TemplatePadding: =3
+                        AccessibleLabel: ="Pipeline stages"
+                        OnSelect: =Set(varPipeErr, ""); Reset(galPipe)
+                        TabIndex: =0
+                      Children:
+                        - recStage:
+                            Control: Rectangle
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth
+                              Height: =50
+                              Fill: =If(ThisItem.IsSelected, RGBA(15, 108, 189, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =RGBA(209, 209, 209, 1)
+                              BorderThickness: =1
+                        - lblStageName:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.Value & " (" & CountRows(Filter(AIF_Opportunities, Stage = ThisItem.Value)) & ")"
+                              X: =10
+                              Y: =0
+                              Width: =Min(200, Parent.TemplateWidth - 18)
+                              Height: =50
+                              Size: =10
+                              Color: =If(ThisItem.IsSelected, RGBA(255, 255, 255, 1), RGBA(36, 36, 36, 1))
+                              FontWeight: =FontWeight.Semibold
+                  - galPipe:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =SortByColumns(Filter(AIF_Opportunities, Stage = galStages.Selected.Value && (!chkMine.Value || AssignedEngineer = varUserName)), "StageChanged", SortOrder.Ascending)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 256 / 1366)
+                        Y: =If(App.Width < 1000, chkMine.Y + If(chkMine.Visible, chkMine.Height + 14, 0), 36)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =If(App.Width < 1000, 420, 580)
+                        TemplateSize: =96
+                        TemplatePadding: =4
+                        AccessibleLabel: ="Opportunities in the selected stage"
+                        OnSelect: =Set(varPipeErr, "")
+                        TabIndex: =0
+                      Children:
+                        - recPipeCard:
+                            Control: Rectangle
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth
+                              Height: =90
+                              Fill: =If(ThisItem.IsSelected, RGBA(235, 243, 252, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: |-
+                                =If((DateDiff(ThisItem.StageChanged, Now(), TimeUnit.Days) > varStuckDays && !(ThisItem.Stage in ["Live", "Benefits review", "Closed", "Deferred"])), RGBA(197, 15, 31, 1), If(ThisItem.IsSelected, RGBA(15, 108, 189, 1), RGBA(209, 209, 209, 1)))
+                              BorderThickness: =2
+                        - lblPipeRef:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.OppRef & "  |  " & ThisItem.BusinessArea & "  |  score " & Coalesce(ThisItem.WeightedScore, 0)
+                              X: =10
+                              Y: =2
+                              Width: =Min(490, Parent.TemplateWidth - 18)
+                              Height: =22
+                              Size: =9
+                              Color: =RGBA(97, 97, 97, 1)
+                        - lblPipeTitle:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: =ThisItem.Title
+                              X: =10
+                              Y: =22
+                              Width: =Min(490, Parent.TemplateWidth - 18)
+                              Height: =40
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                              FontWeight: =FontWeight.Semibold
+                              AutoHeight: =false
+                        - lblPipeOwner:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                ="Engineer: " & Coalesce(ThisItem.AssignedEngineer, "not assigned") & "  |  " & DateDiff(ThisItem.StageChanged, Now(), TimeUnit.Days) & " days in stage" & If((DateDiff(ThisItem.StageChanged, Now(), TimeUnit.Days) > varStuckDays && !(ThisItem.Stage in ["Live", "Benefits review", "Closed", "Deferred"])), "  |  STUCK", "")
+                              X: =10
+                              Y: =64
+                              Width: =Min(490, Parent.TemplateWidth - 18)
+                              Height: =22
+                              Size: =9
+                              Color: |-
+                                =If((DateDiff(ThisItem.StageChanged, Now(), TimeUnit.Days) > varStuckDays && !(ThisItem.Stage in ["Live", "Benefits review", "Closed", "Deferred"])), RGBA(197, 15, 31, 1), RGBA(36, 36, 36, 1))
+                              FontWeight: =FontWeight.Semibold
+                  - recPipeDetail:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 790 / 1366)
+                        Y: =If(App.Width < 1000, lblPD1.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 550 / 1366)
+                        Height: =If(App.Width < 1000, galPipeHist.Y + galPipeHist.Height - lblPD1.Y + 20, 620)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblPD1:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(galPipe.Selected.OppRef), "No item selected", galPipe.Selected.OppRef & ": " & galPipe.Selected.Title)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, galPipe.Y + If(galPipe.Visible, galPipe.Height + 30, 0), 10)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 528 / 1366)
+                        Height: =50
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                        AutoHeight: =App.Width < 1000
+                  - lblPD2:
+                      Control: Label
+                      Properties:
+                        Text: |-
+                          ="Stage: " & galPipe.Selected.Stage & "   |   Outcome: " & galPipe.Selected.Outcome & "
+                          Personal data: " & If(galPipe.Selected.PersonalData, "yes", "no") & "   |   Financial data: " & If(galPipe.Selected.FinancialData, "yes", "no") & "   |   Sensitive: " & If(galPipe.Selected.Sensitive, "yes", "no")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, lblPD1.Y + If(lblPD1.Visible, lblPD1.Height + 10, 0), 62)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 528 / 1366)
+                        Height: =44
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        AutoHeight: =App.Width < 1000
+                  - lblEngL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="AI Foundry Engineer"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, lblPD2.Y + If(lblPD2.Visible, lblPD2.Height + 10, 0), 112)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 250 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtEngineer:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, lblEngL.Y + If(lblEngL.Visible, lblEngL.Height + 2, 0), 134)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 250 / 1366)
+                        Height: =34
+                        HintText: ="Name"
+                        AccessibleLabel: ="Assigned AI Foundry Engineer"
+                        Default: =galPipe.Selected.AssignedEngineer
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblOwnL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Business owner (owns and tests it)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1066 / 1366)
+                        Y: =If(App.Width < 1000, txtEngineer.Y + If(txtEngineer.Visible, txtEngineer.Height + 10, 0), 112)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 264 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtBizOwner:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1066 / 1366)
+                        Y: =If(App.Width < 1000, lblOwnL.Y + If(lblOwnL.Visible, lblOwnL.Height + 2, 0), 134)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 264 / 1366)
+                        Height: =34
+                        HintText: ="Name or role"
+                        AccessibleLabel: ="Business owner"
+                        Default: =galPipe.Selected.BusinessOwner
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                  - chkTested:
+                      Control: Classic/CheckBox
+                      Properties:
+                        Text: ="Business owner has tested and accepted it"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, ddPipeDPIA.Y + If(ddPipeDPIA.Visible, ddPipeDPIA.Height + 10, 0), 174)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 360 / 1366)
+                        Height: =32
+                        Size: =9
+                        Default: =galPipe.Selected.OwnerTested
+                  - lblPDpiaL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Data protection check"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1166 / 1366)
+                        Y: =If(App.Width < 1000, txtBizOwner.Y + If(txtBizOwner.Visible, txtBizOwner.Height + 10, 0), 168)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 170 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - ddPipeDPIA:
+                      Control: Classic/DropDown
+                      Properties:
+                        Items: =["Not needed", "Required", "Complete"]
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1166 / 1366)
+                        Y: =If(App.Width < 1000, lblPDpiaL.Y + If(lblPDpiaL.Visible, lblPDpiaL.Height + 2, 0), 190)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 164 / 1366)
+                        Height: =32
+                        AccessibleLabel: ="Data protection check status"
+                        Default: =galPipe.Selected.DPIAStatus
+                  - btnSavePipe:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Save details"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, chkTested.Y + If(chkTested.Visible, chkTested.Height + 10, 0), 232)
+                        Width: =If(App.Width < 1000, Min(160, Parent.Width - 32), Parent.Width * 160 / 1366)
+                        Height: =40
+                        OnSelect: |-
+                          =With({o: galPipe.Selected},
+                           Patch(AIF_Opportunities, LookUp(AIF_Opportunities, ID = o.ID), {AssignedEngineer: txtEngineer.Text, BusinessOwner: txtBizOwner.Text,
+                            OwnerTested: chkTested.Value, DPIAStatus: ddPipeDPIA.Selected.Value});
+                           Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: o.OppRef, OppRef: o.OppRef, ActionType: "Details updated", FromStage: o.Stage, ToStage: o.Stage,
+                            Reason: "Engineer: " & txtEngineer.Text & "; business owner: " & txtBizOwner.Text & "; tested: " & If(chkTested.Value, "yes", "no") & "; data check: " & ddPipeDPIA.Selected.Value,
+                            ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                           Notify("Details saved for " & o.OppRef & ".", NotificationType.Success))
+                        Size: =11
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Color: =RGBA(15, 108, 189, 1)
+                        HoverFill: =RGBA(235, 243, 252, 1)
+                        HoverColor: =RGBA(15, 108, 189, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        Visible: =varRole <> "AI Foundry Engineer" || galPipe.Selected.AssignedEngineer = varUserName
+                  - btnMove:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Move to next stage"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 976 / 1366)
+                        Y: =If(App.Width < 1000, btnSavePipe.Y + If(btnSavePipe.Visible, btnSavePipe.Height + 10, 0), 232)
+                        Width: =If(App.Width < 1000, Min(200, Parent.Width - 32), Parent.Width * 200 / 1366)
+                        Height: =40
+                        OnSelect: |-
+                          =With({o: galPipe.Selected, nxt: Switch(galPipe.Selected.Stage, "Backlog", "In build", "In build", "Business testing", "Business testing", "Live", "Live", "Benefits review", "Benefits review", "Closed", "")},
+                           If(IsBlank(nxt), Notify("This item cannot move forward from here.", NotificationType.Warning),
+                            nxt = "In build" && o.PersonalData && o.DPIAStatus <> "Complete", Set(varPipeErr, "Blocked: this idea uses personal data, so the data protection check must be Complete before build."),
+                            nxt = "In build" && IsBlank(txtEngineer.Text), Set(varPipeErr, "Blocked: assign an AI Foundry Engineer before build starts."),
+                            nxt = "Live" && (IsBlank(txtBizOwner.Text) || !chkTested.Value), Set(varPipeErr, "Blocked: nothing goes live without a named business owner who has tested it."),
+                            Set(varPipeErr, "");
+                            Patch(AIF_Opportunities, LookUp(AIF_Opportunities, ID = o.ID), {Stage: nxt, StageChanged: Now(), AssignedEngineer: txtEngineer.Text,
+                             BusinessOwner: txtBizOwner.Text, OwnerTested: chkTested.Value, DPIAStatus: ddPipeDPIA.Selected.Value, Outcome: If(nxt = "Closed", "Delivered", o.Outcome)});
+                            Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: o.OppRef, OppRef: o.OppRef, ActionType: "Stage change", FromStage: o.Stage, ToStage: nxt,
+                             Reason: "Moved on the pipeline board", ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                            If(nxt = "Live", Patch(AIF_Notifications, Defaults(AIF_Notifications), {Title: o.OppRef & ": your solution is live", OppRef: o.OppRef,
+                             ToName: o.RequesterName, ToEmail: o.RequesterEmail, SentAt: Now(), Channel: "Email (Power Automate)",
+                             Message: "Your solution for """ & o.Title & """ is now live. " & txtBizOwner.Text & " owns it and is your first point of contact for support."}));
+                            Notify(o.OppRef & " moved to " & nxt & ".", NotificationType.Success); Reset(galPipe)))
+                        Size: =11
+                        Fill: =RGBA(15, 108, 189, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(17, 94, 163, 1)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  - lblPipeErr:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: =varPipeErr
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, btnMove.Y + If(btnMove.Visible, btnMove.Height + 10, 0), 276)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 528 / 1366)
+                        Height: =44
+                        Size: =9
+                        Color: =RGBA(197, 15, 31, 1)
+                        FontWeight: =FontWeight.Semibold
+                        Visible: =!IsBlank(varPipeErr)
+                  - lblProgL:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Progress note (engineers record technical progress and feasibility advice)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, lblPipeErr.Y + If(lblPipeErr.Visible, lblPipeErr.Height + 10, 0), 322)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 528 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - txtProgress:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, lblProgL.Y + If(lblProgL.Visible, lblProgL.Height + 2, 0), 344)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 380 / 1366)
+                        Height: =50
+                        HintText: ="What has been done or found"
+                        AccessibleLabel: ="Progress note"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                        Mode: =TextMode.MultiLine
+                  - btnNote:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Add note"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1192 / 1366)
+                        Y: =If(App.Width < 1000, txtProgress.Y + If(txtProgress.Visible, txtProgress.Height + 10, 0), 348)
+                        Width: =If(App.Width < 1000, Min(138, Parent.Width - 32), Parent.Width * 138 / 1366)
+                        Height: =40
+                        OnSelect: |-
+                          =If(Len(Trim(txtProgress.Text)) < 5, Notify("Type a progress note first.", NotificationType.Warning),
+                           With({o: galPipe.Selected},
+                            Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: o.OppRef, OppRef: o.OppRef, ActionType: "Progress note", FromStage: o.Stage, ToStage: o.Stage,
+                             Reason: txtProgress.Text, ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                            Reset(txtProgress); Notify("Progress note added.", NotificationType.Success)))
+                        Size: =11
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Color: =RGBA(15, 108, 189, 1)
+                        HoverFill: =RGBA(235, 243, 252, 1)
+                        HoverColor: =RGBA(15, 108, 189, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                  - lblPHist:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="History"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, btnNote.Y + If(btnNote.Visible, btnNote.Height + 10, 0), 400)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =22
+                        Size: =9
+                        Color: =RGBA(97, 97, 97, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - galPipeHist:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =SortByColumns(Filter(AIF_DecisionLog, OppRef = galPipe.Selected.OppRef), "ActionAt", SortOrder.Descending)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 802 / 1366)
+                        Y: =If(App.Width < 1000, lblPHist.Y + If(lblPHist.Visible, lblPHist.Height + 2, 0), 422)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 528 / 1366)
+                        Height: =196
+                        TemplateSize: =52
+                        TemplatePadding: =0
+                        AccessibleLabel: ="History"
+                        TabIndex: =0
+                      Children:
+                        - lblPHLine:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =Text(ThisItem.ActionAt, "dd mmm") & "  " & ThisItem.ActionType & ": " & ThisItem.Reason
+                              X: =0
+                              Y: =0
+                              Width: =Min(510, Parent.TemplateWidth - 8)
+                              Height: =32
+                              Size: =9
+                              Color: =RGBA(36, 36, 36, 1)
+                              VerticalAlign: =VerticalAlign.Top
+                        - lblPHBy:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: ="By " & ThisItem.ByName & " (" & ThisItem.ByRole & ")"
+                              X: =0
+                              Y: =32
+                              Width: =Min(510, Parent.TemplateWidth - 8)
+                              Height: =18
+                              Size: =8
+                              Color: =RGBA(97, 97, 97, 1)

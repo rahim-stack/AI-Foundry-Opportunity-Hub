@@ -1,0 +1,610 @@
+Screens:
+  scrMyRequests:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      OnVisible: =Reset(galMy)
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrMyRequests:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrMyRequests:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrMyRequests:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrMyRequests:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests" & " (current page)"
+            - btnNav3_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrMyRequests:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings"
+      - lblTitle_scrMyRequests:
+          Control: Label
+          Properties:
+            Text: ="My requests"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrMyRequests:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrMyRequests:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, galMyHist.Y + galMyHist.Height + 32, 638)
+                  LayoutMinHeight: =If(App.Width < 1000, galMyHist.Y + galMyHist.Height + 32, 638)
+                Children:
+                  - lblMyIntro:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Every idea you have submitted, with its status in plain words. Select one to see the decision, the reason and its history."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, 14, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 600 / 1366)
+                        Height: =44
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - galMy:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =SortByColumns(Filter(AIF_Opportunities, RequesterEmail = varUserEmail), "SubmittedOn", SortOrder.Descending)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblMyIntro.Y + If(lblMyIntro.Visible, lblMyIntro.Height + 2, 0), 54)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 560 / 1366)
+                        Height: =If(App.Width < 1000, 420, 560)
+                        TemplateSize: =If(App.Width < 1000, 116, 92)
+                        TemplatePadding: =4
+                        AccessibleLabel: ="Your requests"
+                        TabIndex: =0
+                      Children:
+                        - recMyCard:
+                            Control: Rectangle
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              X: =0
+                              Y: =0
+                              Width: =Parent.TemplateWidth
+                              Height: =If(App.Width < 1000, 110, 86)
+                              Fill: =If(ThisItem.IsSelected, RGBA(235, 243, 252, 1), RGBA(255, 255, 255, 1))
+                              BorderColor: =If(ThisItem.IsSelected, RGBA(15, 108, 189, 1), RGBA(209, 209, 209, 1))
+                              BorderThickness: =1
+                        - lblMyRef:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: =ThisItem.OppRef & "   " & Text(ThisItem.SubmittedOn, "dd mmm yyyy")
+                              X: =12
+                              Y: =4
+                              Width: =Min(400, Parent.TemplateWidth - 20)
+                              Height: =24
+                              Size: =10
+                              Color: =RGBA(97, 97, 97, 1)
+                        - lblMyTitle:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: =ThisItem.Title
+                              X: =12
+                              Y: =26
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 24, Min(520, Parent.TemplateWidth - 20))
+                              Height: =If(App.Width < 1000, 50, 28)
+                              Size: =11
+                              Color: =RGBA(36, 36, 36, 1)
+                              FontWeight: =FontWeight.Semibold
+                        - lblMyStatus:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =Switch(ThisItem.Stage,
+                                 "Submitted", "Received: waiting for review",
+                                 "Scoping", "Being assessed by the AI Foundry",
+                                 "Waiting for requester", "Waiting for you: please answer our question",
+                                 "Backlog", "Approved: waiting to start",
+                                 "In build", "Being built",
+                                 "Business testing", "Being tested by your team",
+                                 "Live", "Live and in use",
+                                 "Benefits review", "Live: benefits being checked",
+                                 "Deferred", "On hold: we will look at it again later",
+                                 "Closed", "Closed: " & ThisItem.Outcome,
+                                 ThisItem.Stage)
+                              X: =12
+                              Y: =If(App.Width < 1000, 80, 54)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 24, Min(520, Parent.TemplateWidth - 20))
+                              Height: =26
+                              Size: =10
+                              Color: =If(ThisItem.Stage = "Waiting for requester", RGBA(197, 15, 31, 1), RGBA(15, 108, 189, 1))
+                  - recMyDetail:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 600 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDTitle.Y - 10, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 740 / 1366)
+                        Height: =If(App.Width < 1000, galMyHist.Y + galMyHist.Height - lblMyDTitle.Y + 20, 610)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblMyDTitle:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =If(IsBlank(galMy.Selected.OppRef), "You have not submitted any ideas yet.", galMy.Selected.OppRef & ": " & galMy.Selected.Title)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, galMy.Y + If(galMy.Visible, galMy.Height + 30, 0), 12)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 710 / 1366)
+                        Height: =34
+                        Size: =13
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblMyDStatusH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Where it is now"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDTitle.Y + If(lblMyDTitle.Visible, lblMyDTitle.Height + 10, 0), 50)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblMyDStatus:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =Switch(galMy.Selected.Stage,
+                           "Submitted", "Received: waiting for review",
+                           "Scoping", "Being assessed by the AI Foundry",
+                           "Waiting for requester", "Waiting for you: please answer our question",
+                           "Backlog", "Approved: waiting to start",
+                           "In build", "Being built",
+                           "Business testing", "Being tested by your team",
+                           "Live", "Live and in use",
+                           "Benefits review", "Live: benefits being checked",
+                           "Deferred", "On hold: we will look at it again later",
+                           "Closed", "Closed: " & galMy.Selected.Outcome,
+                           galMy.Selected.Stage)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDStatusH.Y + If(lblMyDStatusH.Visible, lblMyDStatusH.Height + 10, 0), 72)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 710 / 1366)
+                        Height: =30
+                        Size: =12
+                        Color: =RGBA(15, 108, 189, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblMyDNextH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="What happens next"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDStatus.Y + If(lblMyDStatus.Visible, lblMyDStatus.Height + 10, 0), 104)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblMyDNext:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =Switch(galMy.Selected.Stage,
+                           "Submitted", "The Digital Project Manager will review your idea, usually within 5 working days.",
+                           "Scoping", "We are assessing your idea against the Foundry's five criteria. You will hear the decision and the reason.",
+                           "Waiting for requester", "We need a little more information from you. Please answer the question below.",
+                           "Backlog", "Your idea has been approved and is waiting for an engineer to start work.",
+                           "In build", "An AI Foundry engineer is building the solution.",
+                           "Business testing", "The solution is being tested by the person who will own it in your team.",
+                           "Live", "The solution is live. Your business owner is your first point of contact for support.",
+                           "Benefits review", "The solution is live and we are checking the benefits it has delivered.",
+                           "Deferred", "We think this is worth doing, but not yet. We will look at it again and tell you.",
+                           "Closed", "This idea is closed. The reason is shown below.", "")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDNextH.Y + If(lblMyDNextH.Visible, lblMyDNextH.Height + 10, 0), 126)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 710 / 1366)
+                        Height: =46
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                  - lblMyDDecH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Decision and reason"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDNext.Y + If(lblMyDNext.Visible, lblMyDNext.Height + 10, 0), 174)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - lblMyDDec:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          =If(IsBlank(galMy.Selected.DecisionReason), "No decision yet.", galMy.Selected.Outcome & ": " & galMy.Selected.DecisionReason)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDDecH.Y + If(lblMyDDecH.Visible, lblMyDDecH.Height + 10, 0), 196)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 710 / 1366)
+                        Height: =56
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                  - recAsk:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblAsk.Y - 10, 256)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 710 / 1366)
+                        Height: =If(App.Width < 1000, btnReply.Y + btnReply.Height - lblAsk.Y + 20, 130)
+                        Fill: =RGBA(255, 244, 206, 1)
+                        Visible: =galMy.Selected.Stage = "Waiting for requester"
+                  - lblAsk:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Our question: " & galMy.Selected.InfoRequest
+                        X: =If(App.Width < 1000, 16, Parent.Width * 628 / 1366)
+                        Y: =If(App.Width < 1000, lblMyDDec.Y + If(lblMyDDec.Visible, lblMyDDec.Height + 10, 0), 260)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 690 / 1366)
+                        Height: =46
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                        Visible: =galMy.Selected.Stage = "Waiting for requester"
+                  - txtReply:
+                      Control: Classic/TextInput
+                      Properties:
+                        X: =If(App.Width < 1000, 16, Parent.Width * 628 / 1366)
+                        Y: =If(App.Width < 1000, lblAsk.Y + If(lblAsk.Visible, lblAsk.Height + 2, 0), 308)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 520 / 1366)
+                        Height: =70
+                        HintText: ="Type your answer here"
+                        AccessibleLabel: ="Your answer to the Foundry question"
+                        Default: =""
+                        Size: =11
+                        BorderColor: =RGBA(117, 117, 117, 1)
+                        Color: =RGBA(36, 36, 36, 1)
+                        Mode: =TextMode.MultiLine
+                        Visible: =galMy.Selected.Stage = "Waiting for requester"
+                  - btnReply:
+                      Control: Classic/Button
+                      Properties:
+                        Text: ="Send answer"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 1160 / 1366)
+                        Y: =If(App.Width < 1000, txtReply.Y + If(txtReply.Visible, txtReply.Height + 10, 0), 320)
+                        Width: =If(App.Width < 1000, Min(150, Parent.Width - 32), Parent.Width * 150 / 1366)
+                        Height: =44
+                        OnSelect: |-
+                          =If(Len(Trim(txtReply.Text)) < 5, Notify("Please type your answer first.", NotificationType.Warning),
+                           With({o: galMy.Selected},
+                            Patch(AIF_Opportunities, LookUp(AIF_Opportunities, ID = o.ID), {RequesterReply: txtReply.Text, Stage: "Scoping", StageChanged: Now()});
+                            Patch(AIF_DecisionLog, Defaults(AIF_DecisionLog), {Title: o.OppRef, OppRef: o.OppRef, ActionType: "Requester replied", FromStage: o.Stage,
+                             ToStage: "Scoping", Reason: txtReply.Text, ByName: varUserName, ByRole: varRole, ActionAt: Now()});
+                            Patch(AIF_Notifications, Defaults(AIF_Notifications), {Title: o.OppRef & ": requester has replied", OppRef: o.OppRef, ToName: "Digital Project Manager",
+                             ToEmail: "sam.taylor@example.ac.uk", SentAt: Now(), Channel: "Email (Power Automate)", Message: o.RequesterName & " has answered your question about " & o.OppRef & ". The idea is back in Scoping."});
+                            Reset(txtReply); Notify("Thank you. Your answer has been sent and your idea is back with the Foundry.", NotificationType.Success)))
+                        Size: =11
+                        Fill: =RGBA(15, 108, 189, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(17, 94, 163, 1)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(15, 108, 189, 1)
+                        BorderThickness: =1
+                        RadiusTopLeft: =4
+                        RadiusTopRight: =4
+                        RadiusBottomLeft: =4
+                        RadiusBottomRight: =4
+                        Visible: =galMy.Selected.Stage = "Waiting for requester"
+                  - lblMyHistH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="History"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, btnReply.Y + If(btnReply.Visible, btnReply.Height + 10, 0), 392)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 300 / 1366)
+                        Height: =24
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - galMyHist:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =SortByColumns(Filter(AIF_DecisionLog, OppRef = galMy.Selected.OppRef), "ActionAt", SortOrder.Ascending)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 616 / 1366)
+                        Y: =If(App.Width < 1000, lblMyHistH.Y + If(lblMyHistH.Visible, lblMyHistH.Height + 2, 0), 416)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 710 / 1366)
+                        Height: =190
+                        TemplateSize: =44
+                        TemplatePadding: =0
+                        AccessibleLabel: ="History of this request"
+                        TabIndex: =0
+                      Children:
+                        - lblHistLine:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =Text(ThisItem.ActionAt, "dd mmm yyyy") & "  " & ThisItem.ActionType & If(IsBlank(ThisItem.ToStage), "", " (now: " & ThisItem.ToStage & ")")
+                              X: =0
+                              Y: =0
+                              Width: =Min(690, Parent.TemplateWidth - 8)
+                              Height: =22
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                              FontWeight: =FontWeight.Semibold
+                        - lblHistBy:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: ="By " & ThisItem.ByName & " (" & ThisItem.ByRole & ")"
+                              X: =0
+                              Y: =20
+                              Width: =Min(690, Parent.TemplateWidth - 8)
+                              Height: =20
+                              Size: =9
+                              Color: =RGBA(97, 97, 97, 1)

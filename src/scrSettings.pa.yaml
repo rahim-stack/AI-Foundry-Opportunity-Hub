@@ -1,0 +1,516 @@
+Screens:
+  scrSettings:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      Width: =App.Width
+      Height: =Max(App.Height, 480)
+    Children:
+      - recHdr_scrSettings:
+          Control: Rectangle
+          Properties:
+            X: =0
+            Y: =0
+            Width: =Parent.Width
+            Height: =If(App.Width < 1000, 112, 96)
+            Fill: =RGBA(15, 108, 189, 1)
+      - lblApp_scrSettings:
+          Control: Label
+          Properties:
+            Text: ="AI Foundry Opportunity Hub"
+            X: =24
+            Y: =6
+            Width: =If(App.Width < 1000, Parent.Width - 48, 480)
+            Height: =If(App.Width < 1000, 30, 40)
+            Size: =If(App.Width < 1000, 14, 18)
+            Color: =RGBA(255, 255, 255, 1)
+            FontWeight: =FontWeight.Semibold
+      - lblWho_scrSettings:
+          Control: Label
+          Properties:
+            Text: |-
+              ="Viewing as: " & varRole & " (" & varUserName & ")   |   Test data only"
+            X: =If(App.Width < 1000, 24, Parent.Width - 766)
+            Y: =If(App.Width < 1000, 34, 6)
+            Width: =If(App.Width < 1000, Parent.Width - 48, 742)
+            Height: =If(App.Width < 1000, 26, 40)
+            Size: =If(App.Width < 1000, 9, 10)
+            Color: =RGBA(255, 255, 255, 1)
+            Align: =If(App.Width < 1000, Align.Left, Align.Right)
+      - conNav_scrSettings:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Horizontal
+            LayoutGap: =8
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Start
+            X: =24
+            Y: =If(App.Width < 1000, 64, 52)
+            Width: =Parent.Width - 48
+            Height: =44
+          Children:
+            - btnNav0_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Home"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Home"
+            - btnNav1_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="Submit an idea"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrSubmit, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Submit an idea"
+            - btnNav2_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =128
+                  FillPortions: =0
+                  Text: ="My requests"
+                  Width: =128
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrMyRequests, ScreenTransition.None)
+                  Visible: =true
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to My requests"
+            - btnNav3_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Triage"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrTriage, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Triage"
+            - btnNav4_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Pipeline"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrPipeline, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Pipeline"
+            - btnNav5_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Benefits"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrBenefits, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Benefits"
+            - btnNav6_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Dashboard"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrDashboard, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "AI Foundry Engineer", "Governance", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Dashboard"
+            - btnNav7_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Hackathon"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(15, 108, 189, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Normal
+                  OnSelect: =Navigate(scrHackathon, ScreenTransition.None)
+                  Visible: =varRole in ["Digital Project Manager", "Admin"]
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Hackathon"
+            - btnNav8_scrSettings:
+                Control: Classic/Button
+                Properties:
+                  LayoutMinWidth: =104
+                  FillPortions: =0
+                  Text: ="Settings"
+                  Width: =104
+                  Height: =36
+                  Size: =10
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(15, 108, 189, 1)
+                  HoverFill: =RGBA(255, 255, 255, 1)
+                  HoverColor: =RGBA(15, 108, 189, 1)
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  BorderThickness: =1
+                  FontWeight: =FontWeight.Semibold
+                  OnSelect: =Navigate(scrSettings, ScreenTransition.None)
+                  Visible: =varRole = "Admin"
+                  RadiusTopLeft: =4
+                  RadiusTopRight: =4
+                  RadiusBottomLeft: =4
+                  RadiusBottomRight: =4
+                  Tooltip: ="Go to Settings" & " (current page)"
+      - lblTitle_scrSettings:
+          Control: Label
+          Properties:
+            Text: ="Settings (admin)"
+            X: =24
+            Y: =If(App.Width < 1000, 114, 100)
+            Width: =If(App.Width < 1000, Parent.Width - 160, Parent.Width - 200)
+            Height: =40
+            Size: =If(App.Width < 1000, 13, 16)
+            Color: =RGBA(36, 36, 36, 1)
+            FontWeight: =FontWeight.Semibold
+      - conBody_scrSettings:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            X: =0
+            Y: =If(App.Width < 1000, 154, 136)
+            Width: =Parent.Width
+            Height: =Parent.Height - Self.Y
+          Children:
+            - conMain_scrSettings:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Stretch
+                  FillPortions: =0
+                  Height: =If(App.Width < 1000, galSetList.Y + galSetList.Height + 32, 640)
+                  LayoutMinHeight: =If(App.Width < 1000, galSetList.Y + galSetList.Height + 32, 640)
+                Children:
+                  - lblSetIntro:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Only the Foundry admin can change these. Changes apply straight away, so stages, criteria weights and assumptions can change without rebuilding the app."
+                        X: =If(App.Width < 1000, 16, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, 14, 4)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 1300 / 1366)
+                        Height: =26
+                        Size: =10
+                        Color: =RGBA(97, 97, 97, 1)
+                  - recSetCrit:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 24 / 1366)
+                        Y: =If(App.Width < 1000, lblSetCritH.Y - 10, 36)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 640 / 1366)
+                        Height: =If(App.Width < 1000, galSetCrit.Y + galSetCrit.Height - lblSetCritH.Y + 20, 360)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblSetCritH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Criteria weights. Total: " & Sum(Filter(AIF_Settings, SettingType = "Criterion"), Weight) & If(Sum(Filter(AIF_Settings, SettingType = "Criterion"), Weight) <> 100, " (must be 100)", "")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 36 / 1366)
+                        Y: =If(App.Width < 1000, lblSetIntro.Y + If(lblSetIntro.Visible, lblSetIntro.Height + 30, 0), 42)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: |-
+                          =If(Sum(Filter(AIF_Settings, SettingType = "Criterion"), Weight) <> 100, RGBA(197, 15, 31, 1), RGBA(36, 36, 36, 1))
+                        FontWeight: =FontWeight.Semibold
+                  - galSetCrit:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =Sort(Filter(AIF_Settings, SettingType = "Criterion"), SortOrder)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 36 / 1366)
+                        Y: =If(App.Width < 1000, lblSetCritH.Y + If(lblSetCritH.Visible, lblSetCritH.Height + 2, 0), 74)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =If(App.Width < 1000, 460, 310)
+                        TemplateSize: =If(App.Width < 1000, 90, 56)
+                        TemplatePadding: =2
+                        AccessibleLabel: ="Criteria weights"
+                        TabIndex: =0
+                      Children:
+                        - lblSCName:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: =ThisItem.Title & " (" & ThisItem.Direction & ")"
+                              X: =0
+                              Y: =If(App.Width < 1000, 2, 10)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 8, Min(380, Parent.TemplateWidth - 228))
+                              Height: =30
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                        - txtSCW:
+                            Control: Classic/TextInput
+                            Properties:
+                              X: =If(App.Width < 1000, 0, Parent.TemplateWidth - 220)
+                              Y: =If(App.Width < 1000, 36, 8)
+                              Width: =100
+                              Height: =34
+                              HintText: ="Weight"
+                              AccessibleLabel: ="Weight for " & ThisItem.Title
+                              Default: =ThisItem.Weight
+                              Size: =11
+                              BorderColor: =RGBA(117, 117, 117, 1)
+                              Color: =RGBA(36, 36, 36, 1)
+                        - btnSCSave:
+                            Control: Classic/Button
+                            Properties:
+                              Text: ="Save"
+                              X: =If(App.Width < 1000, 112, Parent.TemplateWidth - 108)
+                              Y: =If(App.Width < 1000, 36, 8)
+                              Width: =90
+                              Height: =34
+                              OnSelect: |-
+                                =Patch(AIF_Settings, ThisItem, {Weight: Value(txtSCW.Text)}); ClearCollect(colCriteria, Sort(Filter(AIF_Settings, SettingType = "Criterion"), SortOrder)); Notify("Weight saved.", NotificationType.Success)
+                              Size: =11
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Color: =RGBA(15, 108, 189, 1)
+                              HoverFill: =RGBA(235, 243, 252, 1)
+                              HoverColor: =RGBA(15, 108, 189, 1)
+                              BorderColor: =RGBA(15, 108, 189, 1)
+                              BorderThickness: =1
+                              RadiusTopLeft: =4
+                              RadiusTopRight: =4
+                              RadiusBottomLeft: =4
+                              RadiusBottomRight: =4
+                  - recSetPar:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 680 / 1366)
+                        Y: =If(App.Width < 1000, lblSetParH.Y - 10, 36)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 660 / 1366)
+                        Height: =If(App.Width < 1000, galSetPar.Y + galSetPar.Height - lblSetParH.Y + 20, 200)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblSetParH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: ="Assumptions and thresholds"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 692 / 1366)
+                        Y: =If(App.Width < 1000, galSetCrit.Y + If(galSetCrit.Visible, galSetCrit.Height + 52, 0), 42)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 620 / 1366)
+                        Height: =26
+                        Size: =11
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - galSetPar:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: =Filter(AIF_Settings, SettingType = "Parameter")
+                        X: =If(App.Width < 1000, 16, Parent.Width * 692 / 1366)
+                        Y: =If(App.Width < 1000, lblSetParH.Y + If(lblSetParH.Visible, lblSetParH.Height + 2, 0), 74)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =If(App.Width < 1000, 190, 150)
+                        TemplateSize: =If(App.Width < 1000, 90, 56)
+                        TemplatePadding: =2
+                        AccessibleLabel: ="Assumptions"
+                        TabIndex: =0
+                      Children:
+                        - lblSPName:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: =ThisItem.Title
+                              X: =0
+                              Y: =If(App.Width < 1000, 2, 10)
+                              Width: =If(App.Width < 1000, Parent.TemplateWidth - 8, Min(400, Parent.TemplateWidth - 228))
+                              Height: =30
+                              Size: =10
+                              Color: =RGBA(36, 36, 36, 1)
+                        - txtSPV:
+                            Control: Classic/TextInput
+                            Properties:
+                              X: =If(App.Width < 1000, 0, Parent.TemplateWidth - 220)
+                              Y: =If(App.Width < 1000, 36, 8)
+                              Width: =100
+                              Height: =34
+                              HintText: ="Value"
+                              AccessibleLabel: ="Value for " & ThisItem.Title
+                              Default: =ThisItem.Weight
+                              Size: =11
+                              BorderColor: =RGBA(117, 117, 117, 1)
+                              Color: =RGBA(36, 36, 36, 1)
+                        - btnSPSave:
+                            Control: Classic/Button
+                            Properties:
+                              Text: ="Save"
+                              X: =If(App.Width < 1000, 112, Parent.TemplateWidth - 108)
+                              Y: =If(App.Width < 1000, 36, 8)
+                              Width: =90
+                              Height: =34
+                              OnSelect: |-
+                                =Patch(AIF_Settings, ThisItem, {Weight: Value(txtSPV.Text)}); Set(varStuckDays, LookUp(AIF_Settings, SettingValue = "StuckDays").Weight); Set(varRate, LookUp(AIF_Settings, SettingValue = "HourlyRate").Weight); Notify("Saved.", NotificationType.Success)
+                              Size: =11
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Color: =RGBA(15, 108, 189, 1)
+                              HoverFill: =RGBA(235, 243, 252, 1)
+                              HoverColor: =RGBA(15, 108, 189, 1)
+                              BorderColor: =RGBA(15, 108, 189, 1)
+                              BorderThickness: =1
+                              RadiusTopLeft: =4
+                              RadiusTopRight: =4
+                              RadiusBottomLeft: =4
+                              RadiusBottomRight: =4
+                  - recSetList:
+                      Control: Rectangle
+                      Properties:
+                        X: =If(App.Width < 1000, 8, Parent.Width * 680 / 1366)
+                        Y: =If(App.Width < 1000, lblSetListH.Y - 10, 246)
+                        Width: =If(App.Width < 1000, Parent.Width - 16, Parent.Width * 660 / 1366)
+                        Height: =If(App.Width < 1000, galSetList.Y + galSetList.Height - lblSetListH.Y + 20, 370)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        BorderColor: =RGBA(209, 209, 209, 1)
+                        BorderThickness: =1
+                  - lblSetListH:
+                      Control: Label
+                      Properties:
+                        AutoHeight: =App.Width < 1000
+                        Text: |-
+                          ="Stages, business areas, categories and outcomes (edit the AIF_Settings list to add new ones)"
+                        X: =If(App.Width < 1000, 16, Parent.Width * 692 / 1366)
+                        Y: =If(App.Width < 1000, galSetPar.Y + If(galSetPar.Visible, galSetPar.Height + 52, 0), 252)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =26
+                        Size: =10
+                        Color: =RGBA(36, 36, 36, 1)
+                        FontWeight: =FontWeight.Semibold
+                  - galSetList:
+                      Control: Gallery
+                      Variant: Vertical
+                      Properties:
+                        Items: |-
+                          =Sort(Filter(AIF_Settings, SettingType in ["Stage", "BusinessArea", "Category", "BenefitCategory", "Outcome"]), SettingType)
+                        X: =If(App.Width < 1000, 16, Parent.Width * 692 / 1366)
+                        Y: =If(App.Width < 1000, lblSetListH.Y + If(lblSetListH.Visible, lblSetListH.Height + 2, 0), 280)
+                        Width: =If(App.Width < 1000, Parent.Width - 32, Parent.Width * 640 / 1366)
+                        Height: =330
+                        TemplateSize: =26
+                        TemplatePadding: =0
+                        AccessibleLabel: ="Configurable lists"
+                        TabIndex: =0
+                      Children:
+                        - lblSLLine:
+                            Control: Label
+                            Properties:
+                              OnSelect: =Select(Parent)
+                              Text: |-
+                                =ThisItem.SettingType & ": " & ThisItem.Title
+                              X: =0
+                              Y: =0
+                              Width: =Min(620, Parent.TemplateWidth - 8)
+                              Height: =24
+                              Size: =9
+                              Color: =RGBA(36, 36, 36, 1)
